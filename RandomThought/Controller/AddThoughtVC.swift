@@ -6,6 +6,8 @@
 //
 
 import UIKit
+import FirebaseCore
+import FirebaseFirestoreInternal
 
 class AddThoughtVC: UIViewController, UITextViewDelegate {
     
@@ -13,6 +15,9 @@ class AddThoughtVC: UIViewController, UITextViewDelegate {
     @IBOutlet weak var userNameTxt: UITextField!
     @IBOutlet weak var thoughtTxt: UITextView!
     @IBOutlet weak var postBtn: UIButton!
+    
+    private var selectedCategory = ThoughtCategory.funny.rawValue
+    
     
     
     override func viewDidLoad() {
@@ -39,9 +44,33 @@ class AddThoughtVC: UIViewController, UITextViewDelegate {
     }
     
     @IBAction func postBtnWasPressed(_ sender: Any) {
+        guard let username = userNameTxt.text else {return}
+        Firestore.firestore().collection(ThOUGHTS_REF).addDocument(data: [
+            CATEGORY    : selectedCategory,
+            NUM_COMMENTS : 0,
+            NUM_LIKES    : 0,
+            THOUGHT_TXT  : thoughtTxt.text,
+            TIMESTAMP   : FieldValue.serverTimestamp(),
+            USERNAME    : username
+        ]) { error in
+            if let error = error {
+                debugPrint("Error adding document: \(error)")
+            } else {
+                self.navigationController?.popViewController(animated: true)
+            }
+        }
+        
     }
     
     @IBAction func categoryChanged(_ sender: Any) {
+        switch segmentControl.selectedSegmentIndex {
+        case 0:
+            selectedCategory = ThoughtCategory.funny.rawValue
+        case 1:
+            selectedCategory = ThoughtCategory.serious.rawValue
+        default:
+            selectedCategory = ThoughtCategory.crazy.rawValue
+        }
     }
     
 

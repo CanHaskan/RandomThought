@@ -36,7 +36,7 @@
                                 </segments>
                                 <color key="tintColor" red="0.96078431369999995" green="0.50980392159999999" blue="0.047058823530000002" alpha="1" colorSpace="calibratedRGB"/>
                                 <connections>
-                                    <action selector="categoryChanged:" destination="SJP-76-0q7" eventType="valueChanged" id="JNZ-cQ-8cV"/>
+                                    <action selector="categoryChanged:" destination="BYZ-38-t0r" eventType="valueChanged" id="e6m-28-dgr"/>
                                 </connections>
                             </segmentedControl>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="WEj-JO-uit">
@@ -137,7 +137,7 @@
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
-                        <outlet property="segmentControl" destination="OVK-gA-1ei" id="JSZ-ml-nzg"/>
+                        <outlet property="segmentControl" destination="OVK-gA-1ei" id="YCw-oh-eYS"/>
                         <outlet property="tableView" destination="WEj-JO-uit" id="cJl-fG-UH3"/>
                     </connections>
                 </viewController>

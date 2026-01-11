@@ -11,10 +11,10 @@ import FirebaseFirestoreInternal
 
 class AddThoughtVC: UIViewController, UITextViewDelegate {
     
-    @IBOutlet weak var segmentControl: UISegmentedControl!
-    @IBOutlet weak var userNameTxt: UITextField!
-    @IBOutlet weak var thoughtTxt: UITextView!
-    @IBOutlet weak var postBtn: UIButton!
+    @IBOutlet private weak var segmentControl: UISegmentedControl!
+    @IBOutlet private weak var userNameTxt: UITextField!
+    @IBOutlet private weak var thoughtTxt: UITextView!
+    @IBOutlet private weak var postBtn: UIButton!
     
     private var selectedCategory = ThoughtCategory.funny.rawValue
     
